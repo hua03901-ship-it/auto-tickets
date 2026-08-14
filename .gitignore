@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+runtime/
+outputs/
+tmp/
+数据存放/
+unlimited_ocr_paper.pdf
+node_modules/

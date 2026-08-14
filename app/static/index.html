@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>费用票据审核台</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">AUTO TICKETS</p>
+      <h1>费用票据审核台</h1>
+    </div>
+    <div class="toolbar">
+      <a href="/admin/models" class="button button-secondary nav-link">模型管理</a>
+      <button id="scanButton" class="button button-primary">识别未分类文件</button>
+      <button id="clearResultsButton" class="button button-danger">清除当前结果</button>
+      <label class="person-picker">
+        <span>审核人员</span>
+        <select id="personSelect"></select>
+      </label>
+      <button id="refreshButton" class="button button-secondary">刷新识别结果</button>
+      <button id="confirmBatchButton" class="button button-primary">试运行确认整批</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="scanProgress" class="scan-progress" hidden aria-live="polite"></section>
+    <section class="section-block history-section">
+      <div class="section-heading"><div><p class="section-kicker">REVIEW HISTORY</p><h2>历史审查记录</h2></div></div>
+      <div id="historyRecords" class="history-records"></div>
+    </section>
+    <section id="summary" class="summary-grid" aria-label="批次摘要"></section>
+
+    <section class="section-block">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">AI MATCHED</p>
+          <h2>已建立匹配</h2>
+          <p>订单截图与发票并排展示。分类和匹配原因以人工确认结果为准。</p>
+        </div>
+        <div class="legend">
+          <span><i class="dot dot-green"></i>金额一致</span>
+          <span><i class="dot dot-amber"></i>需要复核</span>
+          <span><i class="dot dot-red"></i>存在差额</span>
+        </div>
+      </div>
+      <div id="matches" class="match-list"></div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">MANUAL REVIEW</p>
+          <h2>待匹配与待分类</h2>
+          <p>将发票拖到订单卡片，或勾选多条记录建立组合匹配。</p>
+        </div>
+      </div>
+
+      <div class="bulk-match-bar">
+        <span id="selectionSummary">已选 0 条订单、0 张发票</span>
+        <label>报销类型 <select id="bulkCategory"></select></label>
+        <button id="bulkMatchButton" class="button button-primary" disabled>建立组合匹配</button>
+        <button id="clearSelectionButton" class="button button-ghost">清空选择</button>
+      </div>
+
+      <div class="pending-grid">
+        <div class="pending-column">
+          <div class="pending-title">
+            <h3>未匹配订单</h3>
+            <span id="orderCount" class="count-badge">0</span>
+          </div>
+          <div id="pendingOrders" class="card-grid"></div>
+        </div>
+        <div class="pending-column">
+          <div class="pending-title">
+            <h3>未匹配发票</h3>
+            <span id="invoiceCount" class="count-badge">0</span>
+          </div>
+          <div id="pendingInvoices" class="card-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="previewDialog" class="preview-dialog">
+    <div class="preview-header">
+      <strong id="previewTitle">文件预览</strong>
+      <div>
+        <a id="openSourceLink" class="button button-secondary" target="_blank" rel="noopener">打开源文件</a>
+        <button id="closePreviewButton" class="icon-button" aria-label="关闭">×</button>
+      </div>
+    </div>
+    <div id="previewBody" class="preview-body"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js?v=20260801-finalize-batch" defer></script>
+</body>
+</html>

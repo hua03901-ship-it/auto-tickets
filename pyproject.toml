@@ -1,0 +1,21 @@
+[project]
+name = "auto-tickets"
+version = "0.1.0"
+description = "Invoice and order review workspace"
+requires-python = ">=3.12"
+dependencies = [
+  "cryptography>=45,<47",
+  "fastapi>=0.141,<1",
+  "httpx>=0.28,<1",
+  "paddleocr>=3.7,<3.8",
+  "paddlepaddle>=3.3.1,<3.4",
+  "python-multipart>=0.0.20,<1",
+  "uvicorn[standard]>=0.52,<1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9,<10"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

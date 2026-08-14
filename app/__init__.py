@@ -1,0 +1,2 @@
+"""Auto Tickets web application."""
+

@@ -1,0 +1,84 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>模型管理 · 费用票据审核台</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">AUTO TICKETS · ADMIN</p>
+      <h1>模型管理</h1>
+    </div>
+    <div class="toolbar">
+      <a href="/" class="button button-secondary nav-link">返回审核台</a>
+    </div>
+  </header>
+
+  <main class="model-admin-main">
+    <section class="section-block model-intro">
+      <p class="section-kicker">MODEL PROVIDERS</p>
+      <h2>识别能力配置</h2>
+      <p>分别管理发票 OCR 和多模态视觉模型。每一类可以保存多个配置，但同一时间只启用一个。密钥只显示配置状态，不会回显明文。</p>
+    </section>
+
+    <div class="model-columns">
+      <section class="section-block model-section">
+        <div class="section-heading">
+          <div><p class="section-kicker">INVOICE OCR</p><h2>发票模型</h2><p>提取发票类型、抬头、税号、价税合计、日期和商品明细。</p></div>
+          <button class="button button-primary" data-add="invoice">添加发票模型</button>
+        </div>
+        <div id="invoiceConfigs" class="model-card-list"></div>
+      </section>
+
+      <section class="section-block model-section">
+        <div class="section-heading">
+          <div><p class="section-kicker">VISION</p><h2>多模态模型</h2><p>识别订单截图、退款和一张截图中的多笔逻辑订单。</p></div>
+          <button class="button button-primary" data-add="multimodal">添加多模态模型</button>
+        </div>
+        <div id="multimodalConfigs" class="model-card-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="modelDialog" class="model-dialog">
+    <form id="modelForm" class="model-form">
+      <div class="preview-header">
+        <strong id="dialogTitle">添加模型</strong>
+        <button type="button" id="closeModelDialog" class="icon-button" aria-label="关闭">×</button>
+      </div>
+      <div class="model-form-body">
+        <input type="hidden" name="id">
+        <input type="hidden" name="model_type">
+        <label>配置名称<input name="name" required maxlength="100" placeholder="例如：生产 OCR 主账号"></label>
+        <label>服务商<input name="provider" list="providerOptions" required maxlength="100" placeholder="例如：阿里云票据 OCR"></label>
+          <datalist id="providerOptions">
+            <option value="paddleocr_local"></option>
+            <option value="paddle_serve"></option>
+            <option value="阿里云票据 OCR"></option><option value="腾讯云票据 OCR"></option><option value="百度智能云票据 OCR"></option>
+          <option value="通义千问视觉模型"></option><option value="OpenAI 兼容接口"></option><option value="自定义接口"></option>
+        </datalist>
+        <label>API Base URL（可选）<input name="base_url" maxlength="500" placeholder="https://..."></label>
+        <label>模型/服务名称（可选）<input name="model_name" maxlength="200" placeholder="模型名或 OCR 服务名"></label>
+        <div class="model-form-grid">
+          <label>App ID（可选）<input name="app_id" maxlength="200"></label>
+          <label>区域（可选）<input name="region" maxlength="100" placeholder="例如 cn-shanghai"></label>
+        </div>
+        <label>API Key / AccessKey ID<input name="api_key" type="password" maxlength="1000" autocomplete="new-password" placeholder="新建时填写；编辑时留空表示不修改"></label>
+        <label>Secret Key / AccessKey Secret（可选）<input name="secret_key" type="password" maxlength="1000" autocomplete="new-password" placeholder="新建时填写；编辑时留空表示不修改"></label>
+        <label class="checkbox-label"><input name="activate" type="checkbox"> 保存后立即启用此配置</label>
+          <p class="form-hint">本地 PaddleOCR 使用服务商 paddleocr_local（Base URL 可留空）。局域网 PaddleX OCR 服务使用服务商 paddle_serve：发票模型 Base URL 填 http://192.168.50.129:8083，订单（多模态）模型 Base URL 填 http://192.168.50.129:8090，模型名和密钥可留空。其他服务的密钥由本机 Windows 账户保护后存储，接口和列表均不会返回明文。</p>
+      </div>
+      <div class="model-form-actions">
+        <button type="button" id="cancelModelDialog" class="button button-ghost">取消</button>
+        <button type="submit" class="button button-primary">保存配置</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/static/models.js" defer></script>
+</body>
+</html>
